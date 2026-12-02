@@ -1,0 +1,9 @@
+CAMINHOS 60+ no Docker
+
+1. Instale e abra o Docker Desktop.
+2. Nesta pasta, abra um terminal e rode:  docker compose up -d --build
+3. Acesse no navegador:  http://localhost:8080
+
+Parar:  docker compose down
+Se a porta 8080 estiver ocupada, troque "8080:80" por "8081:80" no docker-compose.yml.
+Os arquivos da pasta são lidos direto: ao editar, atualize a página com Ctrl+F5.
