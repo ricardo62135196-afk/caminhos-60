@@ -120,14 +120,34 @@ const R={'':inicio,mapa,seguro,talentos,entrar,cadastro,verificar,recuperar,even
 function route(){clearInterval(timer);if(cur)cur.stop();if(window.speechSynthesis)speechSynthesis.cancel();const sk=me()&&Auth.touch();if(sk&&sk.atual>1)toast(`🔥 Sequência de ${sk.atual} dias seguidos!`);const[r,a]=location.hash.replace(/^#\/?/,'').split('/');if(!['verificar','recuperar'].includes(r))$('#phone').hidden=true;(R[r]||inicio)(a);nav();scrollTo(0,0);app.focus({preventScroll:true})}
 $('#burger').onclick=()=>$('#nav').classList.toggle('open');$('#nav').onclick=()=>$('#nav').classList.remove('open');
 
-/* Ditado por voz (voz para texto) via Web Speech API: Chrome/Edge, com internet e permissão do microfone */
+/* Ditado por voz: requer HTTPS (GitHub Pages), internet e permissão do microfone.
+   A transcrição é fornecida pelo recurso de reconhecimento de voz do navegador. */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-function mic(el){if(!el)return;const b=document.createElement('button');b.type='button';b.className='btn ghost mic';b.textContent='🎤 Ditar';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Ditar por voz');(el.closest('label')||el).insertAdjacentElement('afterend',b);let r=null,base='';
-b.onclick=()=>{if(!SR)return toast('Seu navegador não tem ditado por voz. Use o Chrome ou o Edge.',1);if(r){r.stop();return}r=new SR();cur=r;r.lang='pt-BR';r.continuous=true;r.interimResults=true;base=el.value?el.value.trim()+' ':'';
-r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;el.value=(base+t).slice(0,el.maxLength>0?el.maxLength:undefined);el.dispatchEvent(new Event('input'))};
-r.onerror=e=>toast(e.error==='not-allowed'?'Permita o uso do microfone para ditar.':e.error==='no-speech'?'Não ouvi nada. Tente de novo.':'Não foi possível usar o ditado por voz.',1);
-r.onend=()=>{if(cur===r)cur=null;r=null;b.textContent='🎤 Ditar';b.setAttribute('aria-pressed','false')};
-r.start();b.textContent='⏹ Parar';b.setAttribute('aria-pressed','true')}}
+function mic(el){
+ if(!el)return;
+ const b=document.createElement('button');b.type='button';b.className='btn ghost mic';
+ b.textContent='🎤 Ditar';b.setAttribute('aria-pressed','false');
+ b.setAttribute('aria-label','Começar ditado por voz');
+ b.title='Fale para transformar sua voz em texto';
+ (el.closest('label')||el).insertAdjacentElement('afterend',b);
+ let r=null,base='';
+ const reset=()=>{if(cur===r)cur=null;r=null;b.textContent='🎤 Ditar';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Começar ditado por voz')};
+ b.onclick=()=>{
+  if(!window.isSecureContext){toast('O microfone exige uma conexão segura (HTTPS). Abra o endereço publicado no GitHub Pages.',1);return}
+  if(!SR){toast('Ditado automático não disponível neste navegador. No iPhone, use o microfone do teclado; no Android, use o Chrome e o microfone do teclado.',1);return}
+  if(r){r.stop();return}
+  try{
+   r=new SR();cur=r;r.lang='pt-BR';r.continuous=true;r.interimResults=true;
+   base=el.value?el.value.trim()+' ':'';
+   r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
+    const limit=el.maxLength>0?el.maxLength:Infinity;el.value=(base+t).slice(0,limit);
+    el.dispatchEvent(new Event('input',{bubbles:true}));
+   };
+   r.onerror=e=>{const messages={ 'not-allowed':'Permita o acesso ao microfone nas configurações do navegador.','service-not-allowed':'O navegador ou dispositivo bloqueou o reconhecimento de voz.','no-speech':'Não ouvi nada. Fale mais perto do microfone e tente novamente.','audio-capture':'Não encontrei um microfone disponível.'};toast(messages[e.error]||'Não foi possível usar o ditado por voz. Verifique a conexão e a permissão do microfone.',1)};
+   r.onend=reset;r.start();b.textContent='⏹ Parar';b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Parar ditado por voz');
+  }catch(err){reset();toast('Não foi possível iniciar o microfone. Verifique a permissão do navegador.',1)}
+ };
+}
 
 /* Acessibilidade */
 const AX=Object.assign({size:0,contrast:0,space:0,links:0,motion:0,dark:0},LS.get('a11y',{})),SIZES=[100,112,125,150];

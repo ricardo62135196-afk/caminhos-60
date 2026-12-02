@@ -67,3 +67,64 @@ header{height:82px;background:color-mix(in srgb,var(--bg) 93%,transparent);backd
 .badge.evento{color:var(--tx)}.fire{color:var(--pri)}.leaflet-container{font:inherit}
 .mapbox{position:relative;z-index:0;height:380px;border-radius:14px;border:1px solid var(--bd);margin:.6rem 0}.mapbox.sm{height:220px}
 fieldset.pk{border:1px solid var(--bd);border-radius:14px;margin:1rem 0;padding:.4rem 1rem 1rem}fieldset.pk legend{font-weight:700;padding:0 .4rem}
+
+
+/* Ajustes de usabilidade em celulares */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,input,select,textarea{touch-action:manipulation}
+input,select,textarea{font-size:16px;min-height:46px}
+textarea{min-height:112px;resize:vertical}
+button,.btn,a{ -webkit-tap-highlight-color:transparent }
+.mic{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;gap:.45rem;margin:.45rem 0 .9rem;border-radius:12px;font-weight:700}
+.mic[aria-pressed=true]{background:var(--err);border-color:var(--err);color:#fff}
+#toast{width:max-content;max-width:calc(100% - 2rem);text-align:center}
+@media(max-width:720px){
+ header{height:auto;min-height:68px;padding:.55rem .75rem;gap:.45rem;flex-wrap:wrap}
+ .logo{font-size:1rem;gap:7px;min-width:0}
+ .logo .mk{width:36px;height:36px;border-radius:11px;flex:0 0 36px}
+ .logo small{font-size:.58rem}
+ #burger,#a11y,#clr{min-width:42px;min-height:42px;padding:.25rem}
+ nav{top:100%;max-height:calc(100dvh - 70px);overflow:auto;box-shadow:0 10px 20px #0002}
+ nav a{min-height:48px;display:flex;align-items:center}
+ main{width:100%;padding:1rem .85rem calc(2rem + env(safe-area-inset-bottom))}
+ h1{font-size:clamp(1.55rem,7vw,2rem)}
+ .hero{gap:.5rem;padding:.5rem 0 1rem}
+ .hero h1{font-size:clamp(1.9rem,8vw,2.5rem)}
+ .hero p{font-size:1rem}
+ .hero-art{height:230px;margin:0 0 1rem}
+ .pillars{grid-template-columns:1fr;gap:.7rem;margin:1rem 0 1.5rem}
+ .pillar{padding:1rem}
+ .grid{grid-template-columns:minmax(0,1fr);gap:.8rem}
+ .card{min-width:0}
+ .cimg{height:clamp(135px,42vw,190px)}
+ .box,.box.wide{width:100%;max-width:none;margin:.5rem auto;padding:1rem;border-radius:16px}
+ label{margin:.7rem 0}
+ input,select,textarea{padding:.75rem .8rem;border-radius:10px}
+ .filters{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem}
+ .filters input,.filters select,.filters label{width:100%;min-width:0}
+ .filters .btn{width:100%}
+ .row{gap:.5rem}
+ .row .btn{flex:1 1 100%}
+ .seg{gap:1rem;flex-wrap:wrap}
+ .btn{min-height:48px;padding:.7rem 1rem}
+ .mapbox{height: min(58vh,390px);min-height:260px}
+ .mapbox.sm{height:220px;min-height:200px}
+ fieldset.pk{padding:.5rem .7rem .8rem;margin:.8rem 0}
+ #phone{right:.6rem;bottom:calc(.6rem + env(safe-area-inset-bottom));width:calc(100% - 1.2rem)}
+ #apanel,#cpanel{position:fixed;top:68px;right:.5rem;left:.5rem;width:auto;max-height:calc(100dvh - 82px);overflow:auto}
+ #toast{bottom:calc(.8rem + env(safe-area-inset-bottom));font-size:.9rem}
+}
+@media(max-width:380px){
+ header{gap:.25rem;padding:.45rem .5rem}
+ .logo{font-size:.88rem}
+ .logo .mk{width:32px;height:32px;flex-basis:32px}
+ .logo small{font-size:.54rem}
+ #burger,#a11y,#clr{min-width:38px;min-height:40px;font-size:1.25rem}
+ main{padding-left:.7rem;padding-right:.7rem}
+ .hero-art{height:195px}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:900px){
+ header{position:relative}
+ .mapbox{height:55vh;min-height:210px}
+ #apanel,#cpanel{max-height:70vh}
+}
